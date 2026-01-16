@@ -171,10 +171,6 @@ screen action_screen():
             text_color "#aaaacc"
             action Return(None)
 
-    # Show confirmation popup when action is selected
-    if selected_action:
-        use action_confirm_overlay(selected_action)
-
 # =============================================================================
 # ACTION CARD COMPONENT
 # =============================================================================
@@ -197,7 +193,7 @@ screen action_card(action):
         if can_afford:
             background "#252540"
             hover_background "#353560"
-            action SetVariable("selected_action", action)
+            action Show("action_confirm_screen", None, action)
         else:
             background "#1a1a28"
             action None
@@ -264,12 +260,13 @@ screen action_card(action):
                             color "#ff6666"
 
 # =============================================================================
-# ACTION CONFIRMATION OVERLAY (inline in action_screen)
+# ACTION CONFIRMATION SCREEN (shown via Show action)
 # =============================================================================
 
-screen action_confirm_overlay(action):
-    """Confirmation popup overlay shown within action_screen."""
+screen action_confirm_screen(action):
+    """Confirmation popup shown when clicking an action."""
 
+    modal True
     zorder 200
 
     # Dimmed background - clicking cancels
@@ -277,7 +274,7 @@ screen action_confirm_overlay(action):
         xfill True
         yfill True
         background "#000000aa"
-        action SetVariable("selected_action", None)
+        action Hide("action_confirm_screen")
 
     $ action_name = action.get("name", "Unknown")
     $ action_desc = action.get("description", "")
@@ -360,7 +357,7 @@ screen action_confirm_overlay(action):
                     hover_background "#444466"
                     text_size 18
                     text_color "#aaaacc"
-                    action SetVariable("selected_action", None)
+                    action Hide("action_confirm_screen")
 
                 textbutton "Confirm":
                     xsize 130
@@ -369,7 +366,7 @@ screen action_confirm_overlay(action):
                     hover_background "#5a9a5a"
                     text_size 18
                     text_color "#ffffff"
-                    action [Function(execute_and_return_action, action_id), SetVariable("selected_action", None)]
+                    action [Hide("action_confirm_screen"), Function(execute_and_return_action, action_id)]
 
 # =============================================================================
 # ACTION CONFIRMATION POPUP (standalone - for call screen)
