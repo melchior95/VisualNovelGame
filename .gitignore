@@ -1,0 +1,22 @@
+# Logs and error files
+*.txt
+!requirements.txt
+
+# Ren'Py cache
+game/cache/
+game/saves/
+__pycache__/
+*.pyc
+*.pyo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Compiled Ren'Py files
+*.rpyc
+*.rpymc

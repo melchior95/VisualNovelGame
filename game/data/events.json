@@ -1,0 +1,242 @@
+{
+    "events": {
+        "spine_day1_intro": {
+            "id": "spine_day1_intro",
+            "type": "spine",
+            "day": 1,
+            "label": "spine_day1_intro",
+            "title": "First Day",
+            "description": "Your arrival in town and first meetings"
+        },
+        "spine_day3_settling": {
+            "id": "spine_day3_settling",
+            "type": "spine",
+            "day": 3,
+            "label": "spine_day3_settling",
+            "title": "Finding Your Feet",
+            "description": "Getting comfortable in your new surroundings"
+        },
+        "spine_day7_midpoint": {
+            "id": "spine_day7_midpoint",
+            "type": "spine",
+            "day": 7,
+            "label": "spine_day7_midpoint",
+            "title": "Halfway There",
+            "description": "A week has passed - reflection time"
+        },
+        "spine_day10_turning": {
+            "id": "spine_day10_turning",
+            "type": "spine",
+            "day": 10,
+            "label": "spine_day10_turning",
+            "title": "The Turn",
+            "description": "Things begin to feel different"
+        },
+        "spine_day14_finale": {
+            "id": "spine_day14_finale",
+            "type": "spine",
+            "day": 14,
+            "label": "spine_day14_finale",
+            "title": "The Final Day",
+            "description": "Your last day in town"
+        },
+
+        "hana_first_meeting": {
+            "id": "hana_first_meeting",
+            "type": "conditional",
+            "girl": "hana",
+            "label": "hana_event_first_meeting",
+            "title": "Chance Encounter",
+            "description": "Properly meeting Hana for the first time",
+            "day_min": 1,
+            "day_max": 5,
+            "contexts": ["morning", "action"],
+            "priority": 10,
+            "rewards": {
+                "affection": 10
+            }
+        },
+        "hana_jogging_partner": {
+            "id": "hana_jogging_partner",
+            "type": "conditional",
+            "girl": "hana",
+            "label": "hana_event_jogging",
+            "title": "Running Buddy",
+            "description": "Hana invites you to jog together",
+            "affection_min": 20,
+            "stat_requirements": {
+                "body": 15
+            },
+            "contexts": ["morning"],
+            "priority": 5,
+            "rewards": {
+                "affection": 8,
+                "body": 3
+            }
+        },
+        "hana_encouragement": {
+            "id": "hana_encouragement",
+            "type": "conditional",
+            "girl": "hana",
+            "label": "hana_event_encouragement",
+            "title": "Words of Support",
+            "description": "Hana notices you're working hard",
+            "affection_min": 40,
+            "contexts": ["evening"],
+            "priority": 5,
+            "rewards": {
+                "affection": 10,
+                "stress": -15
+            }
+        },
+
+        "yuki_first_meeting": {
+            "id": "yuki_first_meeting",
+            "type": "conditional",
+            "girl": "yuki",
+            "label": "yuki_event_first_meeting",
+            "title": "Quiet Introduction",
+            "description": "Getting to know the quiet artist",
+            "day_min": 1,
+            "day_max": 5,
+            "contexts": ["action"],
+            "priority": 10,
+            "rewards": {
+                "affection": 10
+            }
+        },
+        "yuki_art_appreciation": {
+            "id": "yuki_art_appreciation",
+            "type": "conditional",
+            "girl": "yuki",
+            "label": "yuki_event_art",
+            "title": "Artistic Eye",
+            "description": "Yuki shares her artwork with you",
+            "affection_min": 25,
+            "stat_requirements": {
+                "mind": 20
+            },
+            "contexts": ["action"],
+            "priority": 5,
+            "rewards": {
+                "affection": 10,
+                "mind": 2
+            }
+        },
+        "yuki_stargazing": {
+            "id": "yuki_stargazing",
+            "type": "conditional",
+            "girl": "yuki",
+            "label": "yuki_event_stargazing",
+            "title": "Under the Stars",
+            "description": "A quiet night watching the sky together",
+            "affection_min": 45,
+            "contexts": ["night"],
+            "priority": 8,
+            "rewards": {
+                "affection": 12,
+                "intimacy": 5,
+                "stress": -10
+            }
+        },
+
+        "mei_first_meeting": {
+            "id": "mei_first_meeting",
+            "type": "conditional",
+            "girl": "mei",
+            "label": "mei_event_first_meeting",
+            "title": "Warm Welcome",
+            "description": "Mei makes you feel at home",
+            "day_min": 1,
+            "day_max": 5,
+            "contexts": ["action"],
+            "priority": 10,
+            "rewards": {
+                "affection": 10
+            }
+        },
+        "mei_community_help": {
+            "id": "mei_community_help",
+            "type": "conditional",
+            "girl": "mei",
+            "label": "mei_event_community",
+            "title": "Helping Hand",
+            "description": "Assisting Mei with community work",
+            "affection_min": 20,
+            "stat_requirements": {
+                "heart": 15
+            },
+            "contexts": ["action"],
+            "priority": 5,
+            "rewards": {
+                "affection": 10,
+                "heart": 3
+            }
+        },
+        "mei_cooking_together": {
+            "id": "mei_cooking_together",
+            "type": "conditional",
+            "girl": "mei",
+            "label": "mei_event_cooking",
+            "title": "Kitchen Adventures",
+            "description": "Mei invites you to cook together",
+            "affection_min": 40,
+            "contexts": ["evening"],
+            "priority": 6,
+            "rewards": {
+                "affection": 12,
+                "intimacy": 3
+            }
+        },
+
+        "flavor_peaceful_morning": {
+            "id": "flavor_peaceful_morning",
+            "type": "flavor",
+            "label": "flavor_peaceful_morning",
+            "title": "Quiet Morning",
+            "description": "A gentle start to the day",
+            "contexts": ["morning"],
+            "weight": 3,
+            "rewards": {
+                "stress": -5
+            }
+        },
+        "flavor_cat_encounter": {
+            "id": "flavor_cat_encounter",
+            "type": "flavor",
+            "label": "flavor_cat",
+            "title": "Friendly Feline",
+            "description": "A cat crosses your path",
+            "contexts": ["action"],
+            "weight": 2,
+            "rewards": {
+                "stress": -3
+            }
+        },
+        "flavor_sunset": {
+            "id": "flavor_sunset",
+            "type": "flavor",
+            "label": "flavor_sunset",
+            "title": "Beautiful Sunset",
+            "description": "The sky paints itself in warm colors",
+            "contexts": ["evening"],
+            "weight": 2,
+            "rewards": {
+                "stress": -5,
+                "energy": 5
+            }
+        },
+        "flavor_rain": {
+            "id": "flavor_rain",
+            "type": "flavor",
+            "label": "flavor_rain",
+            "title": "Gentle Rain",
+            "description": "Rain patters softly on the window",
+            "contexts": ["morning", "evening"],
+            "weight": 1,
+            "rewards": {
+                "stress": -8
+            }
+        }
+    }
+}

@@ -1,0 +1,331 @@
+{
+    "actions": {
+        "exercise": {
+            "id": "exercise",
+            "name": "Exercise",
+            "category": "growth",
+            "description": "Work out to improve your physical fitness.",
+            "ap_cost": 1,
+            "energy_cost": 15,
+            "money_cost": 0,
+            "effects": {
+                "body": 5,
+                "stress": -5
+            },
+            "requirements": {}
+        },
+        "jogging": {
+            "id": "jogging",
+            "name": "Go Jogging",
+            "category": "growth",
+            "description": "A refreshing run through the neighborhood.",
+            "ap_cost": 1,
+            "energy_cost": 20,
+            "money_cost": 0,
+            "effects": {
+                "body": 6,
+                "stress": -8
+            },
+            "requirements": {}
+        },
+        "gym": {
+            "id": "gym",
+            "name": "Hit the Gym",
+            "category": "growth",
+            "description": "Serious workout at the local gym.",
+            "ap_cost": 2,
+            "energy_cost": 30,
+            "money_cost": 15,
+            "effects": {
+                "body": 12
+            },
+            "requirements": {
+                "body": 20
+            }
+        },
+        "study": {
+            "id": "study",
+            "name": "Study",
+            "category": "growth",
+            "description": "Hit the books and expand your knowledge.",
+            "ap_cost": 1,
+            "energy_cost": 10,
+            "money_cost": 0,
+            "effects": {
+                "mind": 5,
+                "stress": 5
+            },
+            "requirements": {}
+        },
+        "library": {
+            "id": "library",
+            "name": "Visit Library",
+            "category": "growth",
+            "description": "Deep research at the quiet library.",
+            "ap_cost": 2,
+            "energy_cost": 15,
+            "money_cost": 0,
+            "effects": {
+                "mind": 10
+            },
+            "requirements": {}
+        },
+        "art_class": {
+            "id": "art_class",
+            "name": "Art Class",
+            "category": "growth",
+            "description": "Express yourself through creative arts.",
+            "ap_cost": 1,
+            "energy_cost": 10,
+            "money_cost": 20,
+            "effects": {
+                "mind": 4,
+                "heart": 3,
+                "stress": -5
+            },
+            "requirements": {}
+        },
+        "socialize": {
+            "id": "socialize",
+            "name": "Socialize",
+            "category": "growth",
+            "description": "Hang out at popular spots to improve social skills.",
+            "ap_cost": 1,
+            "energy_cost": 10,
+            "money_cost": 10,
+            "effects": {
+                "heart": 5
+            },
+            "requirements": {}
+        },
+        "volunteer": {
+            "id": "volunteer",
+            "name": "Volunteer",
+            "category": "growth",
+            "description": "Help out in the community.",
+            "ap_cost": 2,
+            "energy_cost": 20,
+            "money_cost": 0,
+            "effects": {
+                "heart": 10,
+                "stress": -5
+            },
+            "requirements": {}
+        },
+
+        "hangout": {
+            "id": "hangout",
+            "name": "Hang Out",
+            "category": "social",
+            "description": "Spend casual time together.",
+            "ap_cost": 1,
+            "energy_cost": 10,
+            "money_cost": 0,
+            "effects": {
+                "affection": 5
+            },
+            "requirements": {}
+        },
+        "coffee": {
+            "id": "coffee",
+            "name": "Get Coffee",
+            "category": "social",
+            "description": "Enjoy a warm drink and good conversation.",
+            "ap_cost": 1,
+            "energy_cost": 5,
+            "money_cost": 15,
+            "effects": {
+                "affection": 6,
+                "energy": 10
+            },
+            "requirements": {}
+        },
+        "walk": {
+            "id": "walk",
+            "name": "Take a Walk",
+            "category": "social",
+            "description": "A peaceful stroll together.",
+            "ap_cost": 1,
+            "energy_cost": 8,
+            "money_cost": 0,
+            "effects": {
+                "affection": 5,
+                "stress": -5
+            },
+            "requirements": {
+                "affection": 10
+            }
+        },
+        "date": {
+            "id": "date",
+            "name": "Go on a Date",
+            "category": "social",
+            "description": "Plan something special together.",
+            "ap_cost": 2,
+            "energy_cost": 15,
+            "money_cost": 30,
+            "effects": {
+                "affection": 12,
+                "intimacy": 5
+            },
+            "requirements": {
+                "affection": 30
+            }
+        },
+        "special_date": {
+            "id": "special_date",
+            "name": "Special Outing",
+            "category": "social",
+            "description": "An unforgettable experience together.",
+            "ap_cost": 3,
+            "energy_cost": 25,
+            "money_cost": 60,
+            "effects": {
+                "affection": 20,
+                "intimacy": 10
+            },
+            "requirements": {
+                "affection": 60
+            }
+        },
+
+        "rest": {
+            "id": "rest",
+            "name": "Rest",
+            "category": "recovery",
+            "description": "Take it easy and recover energy.",
+            "ap_cost": 1,
+            "energy_cost": 0,
+            "money_cost": 0,
+            "effects": {
+                "energy": 25,
+                "stress": -10
+            },
+            "requirements": {}
+        },
+        "nap": {
+            "id": "nap",
+            "name": "Take a Nap",
+            "category": "recovery",
+            "description": "A quick power nap to recharge.",
+            "ap_cost": 1,
+            "energy_cost": 0,
+            "money_cost": 0,
+            "effects": {
+                "energy": 35,
+                "stress": -5
+            },
+            "requirements": {}
+        },
+        "meditation": {
+            "id": "meditation",
+            "name": "Meditation",
+            "category": "recovery",
+            "description": "Clear your mind and find inner peace.",
+            "ap_cost": 1,
+            "energy_cost": 5,
+            "money_cost": 0,
+            "effects": {
+                "stress": -20,
+                "mind": 2
+            },
+            "requirements": {}
+        },
+        "bath": {
+            "id": "bath",
+            "name": "Long Bath",
+            "category": "recovery",
+            "description": "A relaxing soak to wash away tension.",
+            "ap_cost": 1,
+            "energy_cost": 0,
+            "money_cost": 0,
+            "effects": {
+                "energy": 15,
+                "stress": -25
+            },
+            "requirements": {}
+        },
+        "comfort_food": {
+            "id": "comfort_food",
+            "name": "Comfort Food",
+            "category": "recovery",
+            "description": "Treat yourself to something delicious.",
+            "ap_cost": 1,
+            "energy_cost": 0,
+            "money_cost": 20,
+            "effects": {
+                "energy": 20,
+                "stress": -15
+            },
+            "requirements": {}
+        },
+
+        "explore_town": {
+            "id": "explore_town",
+            "name": "Explore Town",
+            "category": "exploration",
+            "description": "Wander around and see what you find.",
+            "ap_cost": 1,
+            "energy_cost": 10,
+            "money_cost": 0,
+            "effects": {},
+            "requirements": {},
+            "triggers_exploration": true
+        },
+        "explore_nature": {
+            "id": "explore_nature",
+            "name": "Nature Walk",
+            "category": "exploration",
+            "description": "Explore paths less traveled.",
+            "ap_cost": 1,
+            "energy_cost": 15,
+            "money_cost": 0,
+            "effects": {
+                "body": 2,
+                "stress": -10
+            },
+            "requirements": {},
+            "triggers_exploration": true
+        },
+        "explore_night": {
+            "id": "explore_night",
+            "name": "Night Stroll",
+            "category": "exploration",
+            "description": "See what the town looks like after dark.",
+            "ap_cost": 1,
+            "energy_cost": 10,
+            "money_cost": 0,
+            "effects": {},
+            "requirements": {},
+            "triggers_exploration": true
+        },
+
+        "work": {
+            "id": "work",
+            "name": "Part-time Job",
+            "category": "special",
+            "description": "Earn some money with a part-time job.",
+            "ap_cost": 2,
+            "energy_cost": 25,
+            "money_cost": 0,
+            "effects": {
+                "money": 50,
+                "stress": 10
+            },
+            "requirements": {}
+        },
+        "shopping": {
+            "id": "shopping",
+            "name": "Go Shopping",
+            "category": "special",
+            "description": "Browse the shops for something nice.",
+            "ap_cost": 1,
+            "energy_cost": 10,
+            "money_cost": 25,
+            "effects": {
+                "stress": -15
+            },
+            "requirements": {}
+        }
+    }
+}
