@@ -171,6 +171,10 @@ screen action_screen():
             text_color "#aaaacc"
             action Return(None)
 
+    # Show confirmation popup when action is selected
+    if selected_action:
+        use action_confirm_overlay(selected_action)
+
 # =============================================================================
 # ACTION CARD COMPONENT
 # =============================================================================
@@ -193,7 +197,7 @@ screen action_card(action):
         if can_afford:
             background "#252540"
             hover_background "#353560"
-            action Return(action_id)
+            action SetVariable("selected_action", action)
         else:
             background "#1a1a28"
             action None
@@ -260,7 +264,115 @@ screen action_card(action):
                             color "#ff6666"
 
 # =============================================================================
-# ACTION CONFIRMATION POPUP
+# ACTION CONFIRMATION OVERLAY (inline in action_screen)
+# =============================================================================
+
+screen action_confirm_overlay(action):
+    """Confirmation popup overlay shown within action_screen."""
+
+    zorder 200
+
+    # Dimmed background - clicking cancels
+    button:
+        xfill True
+        yfill True
+        background "#000000aa"
+        action SetVariable("selected_action", None)
+
+    $ action_name = action.get("name", "Unknown")
+    $ action_desc = action.get("description", "")
+    $ action_id = action.get("id", "unknown")
+    $ ap_cost = action.get("ap_cost", 1)
+    $ energy_cost = action.get("energy_cost", 0)
+    $ effects = action.get("effects", {})
+
+    frame:
+        xalign 0.5
+        yalign 0.4
+        xsize 360
+        xpadding 25
+        ypadding 25
+        background "#252540"
+
+        vbox:
+            spacing 15
+
+            text action_name size 26 color "#ffffff" xalign 0.5
+
+            text action_desc size 14 color "#888899" xalign 0.5 text_align 0.5
+
+            null height 5
+
+            # Costs
+            frame:
+                xfill True
+                background "#1a1a2e"
+                xpadding 15
+                ypadding 10
+
+                vbox:
+                    spacing 5
+                    text "Cost:" size 14 color "#666688"
+                    hbox:
+                        spacing 20
+                        text "[ap_cost] AP" size 16 color "#88ff88"
+                        if energy_cost > 0:
+                            text "[energy_cost] Energy" size 16 color "#88aaff"
+
+            # Effects preview
+            if effects:
+                frame:
+                    xfill True
+                    background "#1a1a2e"
+                    xpadding 15
+                    ypadding 10
+
+                    vbox:
+                        spacing 5
+                        text "Effects:" size 14 color "#666688"
+                        hbox:
+                            spacing 15
+                            if effects.get("body"):
+                                text "+[effects['body']] Body" size 14 color "#ff6b6b"
+                            if effects.get("mind"):
+                                text "+[effects['mind']] Mind" size 14 color "#4ecdc4"
+                            if effects.get("heart"):
+                                text "+[effects['heart']] Heart" size 14 color "#ff85a2"
+                            if effects.get("energy"):
+                                text "+[effects['energy']] E" size 14 color "#88ff88"
+                            if effects.get("stress"):
+                                $ sv = effects['stress']
+                                if sv < 0:
+                                    text "[sv] Stress" size 14 color "#88aaff"
+                                else:
+                                    text "+[sv] Stress" size 14 color "#ff8888"
+
+            null height 10
+
+            hbox:
+                xalign 0.5
+                spacing 20
+
+                textbutton "Cancel":
+                    xsize 130
+                    ysize 50
+                    background "#333355"
+                    hover_background "#444466"
+                    text_size 18
+                    text_color "#aaaacc"
+                    action SetVariable("selected_action", None)
+
+                textbutton "Confirm":
+                    xsize 130
+                    ysize 50
+                    background "#4a8a4a"
+                    hover_background "#5a9a5a"
+                    text_size 18
+                    text_color "#ffffff"
+                    action [Function(execute_and_return_action, action_id), SetVariable("selected_action", None)]
+
+# =============================================================================
+# ACTION CONFIRMATION POPUP (standalone - for call screen)
 # =============================================================================
 
 screen action_confirm(action):
@@ -334,12 +446,13 @@ screen action_result(result):
     $ action_name = result.get("action_name", "Action")
     $ success = result.get("success", True)
     $ stat_changes = result.get("stat_changes", {})
+    $ resource_changes = result.get("resource_changes", {})
     $ message = result.get("message", "")
 
     frame:
         xalign 0.5
         yalign 0.4
-        xsize 340
+        xsize 360
         xpadding 25
         ypadding 25
         background "#252540"
@@ -353,33 +466,57 @@ screen action_result(result):
                 text action_name size 24 color "#ff8888" xalign 0.5
 
             if message:
-                text message size 14 color "#cccccc" xalign 0.5
+                text message size 14 color "#cccccc" xalign 0.5 text_align 0.5
 
             null height 5
 
             # Show stat changes
             if stat_changes:
-                vbox:
-                    spacing 8
-                    xalign 0.5
+                frame:
+                    xfill True
+                    background "#1a1a2e"
+                    xpadding 15
+                    ypadding 10
 
-                    for stat_name, change in stat_changes.items():
-                        if change > 0:
-                            text "+[change] [stat_name.capitalize()]" size 16 color "#88ff88" xalign 0.5
-                        elif change < 0:
-                            text "[change] [stat_name.capitalize()]" size 16 color "#ff8888" xalign 0.5
+                    vbox:
+                        spacing 8
+                        xalign 0.5
+
+                        for stat_name, change in stat_changes.items():
+                            if change > 0:
+                                text "+[change] [stat_name.capitalize()]" size 16 color "#88ff88" xalign 0.5
+                            elif change < 0:
+                                text "[change] [stat_name.capitalize()]" size 16 color "#ff8888" xalign 0.5
+
+            # Show resource changes
+            if resource_changes:
+                frame:
+                    xfill True
+                    background "#1a1a2e"
+                    xpadding 15
+                    ypadding 10
+
+                    vbox:
+                        spacing 8
+                        xalign 0.5
+
+                        for res_name, change in resource_changes.items():
+                            if change > 0:
+                                text "+[change] [res_name.capitalize()]" size 16 color "#88aaff" xalign 0.5
+                            elif change < 0:
+                                text "[change] [res_name.capitalize()]" size 16 color "#ffaa88" xalign 0.5
 
             null height 15
 
             textbutton "Continue":
                 xalign 0.5
-                xsize 150
-                ysize 45
+                xsize 180
+                ysize 50
                 background "#4a4a8a"
                 hover_background "#5a5a9a"
-                text_size 16
+                text_size 18
                 text_color "#ffffff"
-                action Return()
+                action Hide("action_result")
 
 # =============================================================================
 # SOCIAL ACTION - GIRL SELECTION
@@ -512,7 +649,30 @@ screen girl_select():
             action Return(None)
 
 # =============================================================================
+# ACTION EXECUTION HELPER
+# =============================================================================
+
+init python:
+
+    def execute_and_return_action(action_id):
+        """Execute an action and store result for display, then close action screen."""
+        global last_action_result
+
+        # Execute the action
+        result = execute_action(action_id)
+        last_action_result = result
+
+        # Close action screen and return to home
+        renpy.hide_screen("action_screen")
+
+        # Show result notification
+        if result and result.get("success"):
+            renpy.show_screen("action_result", result)
+
+# =============================================================================
 # INITIALIZATION
 # =============================================================================
 
 default selected_category = "growth"
+default selected_action = None
+default last_action_result = None
